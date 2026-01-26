@@ -1,0 +1,77 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticlePostCard from '../../components/ArticlePostCard.astro';
+
+const posts = (await getCollection('articles'))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BaseLayout title="Articles" description="All articles from gigahurt.">
+  <div class="container">
+    <header class="page-header">
+      <h1 class="page-title">Articles</h1>
+      <p class="page-description">All articles, sorted by date.</p>
+    </header>
+
+    <div class="posts-list">
+      {posts.length > 0 ? (
+        posts.map((post, index) => (
+          <ArticlePostCard
+            title={post.data.title}
+            description={post.data.description}
+            pubDate={post.data.pubDate}
+            slug={post.id}
+            tags={post.data.tags}
+            index={index}
+          />
+        ))
+      ) : (
+        <p class="no-posts">No posts yet. Check back soon.</p>
+      )}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-header {
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--color-border);
+    opacity: 0;
+    animation: fadeIn 0.5s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .page-title {
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .page-description {
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+
+  .posts-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+
+  .no-posts {
+    color: var(--color-text-subtle);
+    text-align: center;
+    padding: var(--spacing-lg) 0;
+  }
+</style>

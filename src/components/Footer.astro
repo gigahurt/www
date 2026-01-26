@@ -1,0 +1,78 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <p class="copyright">
+      <span class="copyright-symbol">&copy;</span> {currentYear} gigahurt
+    </p>
+    <div class="footer-links">
+      <a href="/rss.xml" class="footer-link">RSS</a>
+      <span class="separator">/</span>
+      <a href="https://github.com/gigahurt" class="footer-link" target="_blank" rel="noopener">GitHub</a>
+      <span class="separator">/</span>
+      <a href="https://steamcommunity.com/id/gigahurt_/" class="footer-link" target="_blank" rel="noopener">Steam</a>
+      <span class="separator">/</span>
+      <a href="https://www.youtube.com/@gigahurt_yt" class="footer-link" target="_blank" rel="noopener">YouTube</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--color-border);
+    padding: var(--spacing-md) 0;
+    margin-top: auto;
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-sm);
+    text-align: center;
+  }
+
+  .copyright {
+    font-size: 0.875rem;
+    color: var(--color-text-subtle);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .copyright-symbol {
+    opacity: 0.5;
+  }
+
+  .footer-links {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .footer-link {
+    font-size: 0.875rem;
+    color: var(--color-text-subtle);
+    transition: color var(--transition-fast);
+  }
+
+  .footer-link:hover {
+    color: var(--color-text);
+    opacity: 1;
+  }
+
+  .separator {
+    color: var(--color-text-subtle);
+    opacity: 0.3;
+  }
+
+  @media (min-width: 768px) {
+    .footer-inner {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
+</style>

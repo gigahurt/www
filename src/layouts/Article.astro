@@ -1,0 +1,165 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  pubDate: Date;
+  updatedDate?: Date;
+  tags?: string[];
+}
+
+const { title, description, pubDate, updatedDate, tags = [] } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="container article">
+    <header class="article-header">
+      <div class="article-meta">
+        <FormattedDate date={pubDate} />
+        {updatedDate && (
+          <span class="updated">
+            (Updated: <FormattedDate date={updatedDate} />)
+          </span>
+        )}
+      </div>
+      <h1 class="article-title">{title}</h1>
+      <p class="article-description">{description}</p>
+      {tags.length > 0 && (
+        <div class="article-tags">
+          {tags.map((tag) => (
+            <span class="tag">{tag}</span>
+          ))}
+        </div>
+      )}
+    </header>
+
+    <div class="article-content">
+      <slot />
+    </div>
+
+    <footer class="article-footer">
+      <a href="/articles" class="back-link">
+        <span class="arrow">&larr;</span> Back to all articles
+      </a>
+    </footer>
+  </article>
+</BaseLayout>
+
+<style>
+  .article {
+    opacity: 0;
+    animation: fadeInUp 0.5s ease forwards;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .article-header {
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .article-meta {
+    font-size: 0.875rem;
+    color: var(--color-text-subtle);
+    margin-bottom: var(--spacing-sm);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .updated {
+    color: var(--color-text-subtle);
+  }
+
+  .article-title {
+    margin-bottom: var(--spacing-sm);
+    line-height: 1.2;
+  }
+
+  .article-description {
+    font-size: 1.125rem;
+    color: var(--color-text-muted);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .article-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tag {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.75rem;
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: 100px;
+    color: var(--color-text-muted);
+    transition: all var(--transition-fast);
+  }
+
+  .tag:hover {
+    border-color: var(--color-text-subtle);
+    color: var(--color-text);
+  }
+
+  .article-content {
+    font-size: 1.0625rem;
+    line-height: 1.8;
+  }
+
+  .article-content :global(a) {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+
+  .article-content :global(a:hover) {
+    opacity: 0.7;
+  }
+
+  .article-content :global(img) {
+    border-radius: 8px;
+    margin: var(--spacing-md) 0;
+  }
+
+  .article-footer {
+    margin-top: var(--spacing-xl);
+    padding-top: var(--spacing-md);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    transition: color var(--transition-fast);
+  }
+
+  .back-link:hover {
+    color: var(--color-text);
+    opacity: 1;
+  }
+
+  .arrow {
+    transition: transform var(--transition-fast);
+  }
+
+  .back-link:hover .arrow {
+    transform: translateX(-4px);
+  }
+</style>
