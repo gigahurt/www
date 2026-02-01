@@ -1,0 +1,104 @@
+---
+title: "Rolling with advantage"
+description: "Exploring game mechanics through simulation"
+pubDate: 2026-01-26
+tags: ["D&D", "Probability"]
+simulation: 
+    d20: ["roll", "1d20"]
+    d20a: ["roll", "1d20"]
+    d20b: ["roll", "1d20"]
+    advantage: ["equation", "max(d20a,d20b)"]
+
+---
+
+##
+
+In Dungeons and Dragons the players roll dice to see what happens. 
+The thing that makes tabletop roleplaying games fun is finding out what happpens.
+In order to make outcomes unpredictable, the complexities of life are distilled down into dice rolls. 
+
+Most of the time the players roll a single 20 sided dice (d20) against a difficulty rating.
+The difficulty rating is set by the dungeon master (DM) using a variety of reference material and common sense.
+For example, when the character attacks a creature, the player may roll a d20 against the creatures armor class (AC).
+So long as the player meets or exceeds the armor class of the create, they hit it.
+This same rule extrapolates to most other situations. 
+
+In certain circumstancs the player is considered to have an advantage.
+For example, lets say the character is attacking a character that is lying down, they may get to roll with advantage.
+
+When the player has an advantage they get to roll two twenty sided dice (2d20) and use the higher number to determine the outcome.
+So in our example, rather than lowering the armor class of the creature, the player is given an extra chance to roll high.
+
+## Intuition and analysis
+
+Intuitively it makes sense that getting to roll two dice would make it more likely we end up with a high result, 
+but how does this work out in terms of probabilities?  
+
+If the DM said: "Would you like to lower the creatures armor class by 3, or roll with advantage?", what would be the better choice?
+
+Let's start by answering this question.
+
+First, we can understand and chart what rolling a d20 without advantage looks like:
+
+```
+<BarChart data={"legend":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20], "data":[0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05]} />
+```
+
+We know without even doing anything complicated that it is equally likely any given side of the dice will be our result.  
+How about we look a little deeper though.
+We can understand how a d20 works more deeply, by simulating dice rolls repeatedly. Let's simulate rolling a d20 100,000 times.
+
+```
+<Histogram dice="d20" />
+This should include printing out quartiles, mean, median, mode, etc.
+```
+
+So the average outcome of rolling a d20, is somewhere around 10.5.   
+
+Lets do the same thing, but while rolling with advantage.
+
+```
+<Histogram dice="max(d20,d20)" />
+```
+
+We can clearly see that rolling with advantage averages around a 13.7. 
+We can also see the likelohood of any particular dice roll. 
+
+Rolling for advantage not only seems to bump up the average, but it also seems to change the likelihood of any given value. 
+Some are increased and some are decreased.  Here is a visual that tries tO capture the likelihood by area:
+
+```
+20x20 grid with each outcome
+```
+
+
+
+
+
+Now at this point we may conclude that if the DM actually asked us such a question, we should choose advantage. 
+
+However, it turns out this may not always be true.
+For example, what if the moster's AC is 21? 
+The thing about rolling 2d20 and choosing the higher number, is you can't actually get above 20, even if rolling with advantage has a 3.5 higher average than a single d20.
+Choosing the benefit of lowering the creature's AC would actually give us a chance of hitting it, however minutely, that we simply wouldn't have with advantage.
+At the same time, in Dungeons and Dragons adds in a number of other factors: a natural 20 always hits and it doubles the damage dice rolled.
+
+## Deeper down the rabbit hole
+
+Let's examine this boundary condition.  
+Are there any target difficulties where the damage per turn is maximized either with an advantage or by lowering the difficulty a similar amount?
+
+```
+table:
+difficulty    advantage     -3 difficulty without advantage   -4 difficulty without advantage
+17
+18
+19
+20
+21
+22
+23
+24
+```
+
+
