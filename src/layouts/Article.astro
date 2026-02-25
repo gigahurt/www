@@ -1,6 +1,8 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import FormattedDate from '../components/FormattedDate.astro';
+import { SimulationProvider } from '../components/simulation';
+import type { SimulationConfig } from '../components/simulation/types';
 
 interface Props {
   title: string;
@@ -8,9 +10,10 @@ interface Props {
   pubDate: Date;
   updatedDate?: Date;
   tags?: string[];
+  simulation?: SimulationConfig;
 }
 
-const { title, description, pubDate, updatedDate, tags = [] } = Astro.props;
+const { title, description, pubDate, updatedDate, tags = [], simulation } = Astro.props;
 ---
 
 <BaseLayout title={title} description={description}>
@@ -36,7 +39,13 @@ const { title, description, pubDate, updatedDate, tags = [] } = Astro.props;
     </header>
 
     <div class="article-content">
-      <slot />
+      {simulation ? (
+        <SimulationProvider config={simulation} client:load>
+          <slot />
+        </SimulationProvider>
+      ) : (
+        <slot />
+      )}
     </div>
 
     <footer class="article-footer">
